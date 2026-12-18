@@ -1,4 +1,4 @@
-package com.thihansa.CloudVault.service;
+package com.thihansa.CloudVault.service.impl;
 
 import com.thihansa.CloudVault.config.S3Config;
 import lombok.RequiredArgsConstructor;

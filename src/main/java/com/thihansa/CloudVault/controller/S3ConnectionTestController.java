@@ -1,9 +1,8 @@
 package com.thihansa.CloudVault.controller;
 
 
-import com.thihansa.CloudVault.service.S3ConnectionTestService;
+import com.thihansa.CloudVault.service.impl.S3ConnectionTestService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
