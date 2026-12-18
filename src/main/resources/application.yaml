@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: CloudVault
+
+server:
+  port: 8080
+
+cloudvault:
+  aws:
+    region: ap-south-1
+    bucket-name: cloudvault-file-storage-unique-id
+    profile: cloudvault
