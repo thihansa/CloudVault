@@ -8,8 +8,10 @@ import com.thihansa.CloudVault.service.FileService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
+import software.amazon.awssdk.core.ResponseInputStream;
 import software.amazon.awssdk.core.sync.RequestBody;
 import software.amazon.awssdk.services.s3.S3Client;
+import software.amazon.awssdk.services.s3.model.GetObjectResponse;
 import software.amazon.awssdk.services.s3.model.PutObjectRequest;
 
 import java.io.IOException;
@@ -56,5 +58,10 @@ public class FileServiceImpl implements FileService {
                         .lastModified(s3Object.lastModified())
                         .build())
                 .toList();
+    }
+
+    @Override
+    public ResponseInputStream<GetObjectResponse> downloadFile(String objectKey) {
+        return s3Service.downloadFile(objectKey);
     }
 }
