@@ -9,9 +9,13 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import software.amazon.awssdk.core.sync.RequestBody;
 import software.amazon.awssdk.services.s3.S3Client;
+import software.amazon.awssdk.services.s3.model.ListObjectsV2Request;
+import software.amazon.awssdk.services.s3.model.ListObjectsV2Response;
 import software.amazon.awssdk.services.s3.model.PutObjectRequest;
+import software.amazon.awssdk.services.s3.model.S3Object;
 
 import java.io.IOException;
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -38,5 +42,16 @@ public class S3Service {
         );
 
         return objectKey;
+    }
+
+    public List<S3Object> listFiles(){
+
+        ListObjectsV2Request listObjectsV2Request = ListObjectsV2Request.builder()
+                .bucket(s3Config.getBucketName())
+                .build();
+
+        ListObjectsV2Response response = s3Client.listObjectsV2(listObjectsV2Request);
+
+        return response.contents();
     }
 }

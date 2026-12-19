@@ -2,6 +2,7 @@ package com.thihansa.CloudVault.service.impl;
 
 
 import com.thihansa.CloudVault.config.S3Config;
+import com.thihansa.CloudVault.dto.response.FileDetailsResponse;
 import com.thihansa.CloudVault.dto.response.FileUploadResponse;
 import com.thihansa.CloudVault.service.FileService;
 import lombok.RequiredArgsConstructor;
@@ -12,6 +13,7 @@ import software.amazon.awssdk.services.s3.S3Client;
 import software.amazon.awssdk.services.s3.model.PutObjectRequest;
 
 import java.io.IOException;
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -39,5 +41,20 @@ public class FileServiceImpl implements FileService {
             throw  new RuntimeException("Failed to upload file", e);
         }
 
+    }
+
+    @Override
+    public List<FileDetailsResponse> getAllFiles() {
+
+        return s3Service.listFiles()
+                .stream()
+                .map(s3Object -> FileDetailsResponse.builder()
+                        .filename(s3Object.key().substring(
+                                s3Object.key().lastIndexOf("_") + 1))
+                        .objectKey(s3Object.key())
+                        .fileSize(s3Object.size())
+                        .lastModified(s3Object.lastModified())
+                        .build())
+                .toList();
     }
 }
