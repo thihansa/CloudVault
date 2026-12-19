@@ -49,4 +49,10 @@ public class FileController {
                 .body(new InputStreamResource(s3Object));
     }
 
+    @DeleteMapping("/{objectKey}")
+    public ResponseEntity<String> deleteFile(@PathVariable String objectKey){
+        fileService.deleteFile(objectKey);
+        return ResponseEntity.ok("File deleted successfully");
+    }
+
 }

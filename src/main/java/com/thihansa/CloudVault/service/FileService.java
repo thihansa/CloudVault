@@ -19,4 +19,5 @@ public interface FileService {
 
     ResponseInputStream<GetObjectResponse> downloadFile(String objectKey);
 
+    void deleteFile(String objectKey);
 }

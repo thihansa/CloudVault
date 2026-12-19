@@ -63,4 +63,14 @@ public class S3Service {
 
         return s3Client.getObject(request);
     }
+
+    public void deleteFile(String objectKey){
+
+        DeleteObjectRequest deleteObjectRequest = DeleteObjectRequest.builder()
+                .bucket(s3Config.getBucketName())
+                .key(objectKey)
+                .build();
+
+        s3Client.deleteObject(deleteObjectRequest);
+    }
 }

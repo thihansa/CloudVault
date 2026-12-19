@@ -64,4 +64,9 @@ public class FileServiceImpl implements FileService {
     public ResponseInputStream<GetObjectResponse> downloadFile(String objectKey) {
         return s3Service.downloadFile(objectKey);
     }
+
+    @Override
+    public void deleteFile(String objectKey) {
+        s3Service.deleteFile(objectKey);
+    }
 }
